@@ -16,6 +16,11 @@
       "name": "Hotel Example Two",
       "url": "https://www.booking.com/hotel/il/example-two.html",
       "target_price": null
+    },
+    {
+      "name": "Hampton",
+      "url": "https://www.booking.com/hotel/hu/hampton-by-hilton-budapest-city-centre.he.html",
+      "target_price": null
     }
   ]
 }

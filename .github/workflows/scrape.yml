@@ -1,0 +1,68 @@
+name: Hotel Price Tracker
+
+on:
+  schedule:
+    - cron: "15 6,10,14,18 * * *"
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: "Send a test email to verify Gmail SMTP setup"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hotel-price-tracker
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Playwright browsers
+        run: playwright install chromium --with-deps
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Send test email (if requested)
+        if: ${{ inputs.test_email }}
+        run: python -m src.test_send_email
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          GENIUS_DISCOUNT: ${{ secrets.GENIUS_DISCOUNT }}
+
+      - name: Run scraper
+        run: python -m src.main
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          GENIUS_DISCOUNT: ${{ secrets.GENIUS_DISCOUNT }}
+
+      - name: Commit price data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/prices_history.json
+          git diff --cached --quiet || git commit -m "📊 Update price data [skip ci]"
+          git push

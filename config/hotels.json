@@ -1,0 +1,21 @@
+{
+  "search_params": {
+    "checkin": "2027-03-15",
+    "checkout": "2027-03-18",
+    "adults": 2,
+    "rooms": 1,
+    "currency": "ILS"
+  },
+  "hotels": [
+    {
+      "name": "Hotel Example One",
+      "url": "https://www.booking.com/hotel/il/example-one.html",
+      "target_price": 1000
+    },
+    {
+      "name": "Hotel Example Two",
+      "url": "https://www.booking.com/hotel/il/example-two.html",
+      "target_price": null
+    }
+  ]
+}

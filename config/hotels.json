@@ -6,5 +6,11 @@
     "rooms": 1,
     "currency": "ILS"
   },
-  "hotels": []
+  "hotels": [
+    {
+      "name": "Hampton by hilton",
+      "url": "https://www.booking.com/hotel/hu/hampton-by-hilton-budapest-city-centre.he.html",
+      "target_price": null
+    }
+  ]
 }

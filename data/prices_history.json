@@ -8,5 +8,15 @@
         "price": 1021
       }
     ]
+  },
+  "Hampton by hilton": {
+    "last_price": 1763,
+    "min_seen": 1763,
+    "history": [
+      {
+        "timestamp": "2026-11-28T16:38:19.821873",
+        "price": 1763
+      }
+    ]
   }
 }

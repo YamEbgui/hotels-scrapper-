@@ -8,11 +8,6 @@
   },
   "hotels": [
     {
-      "name": "Hotel Example One",
-      "url": "https://www.booking.com/hotel/il/example-one.html",
-      "target_price": 1000
-    },
-    {
       "name": "Hotel Example Two",
       "url": "https://www.booking.com/hotel/il/example-two.html",
       "target_price": null

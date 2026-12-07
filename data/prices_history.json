@@ -10,7 +10,7 @@
     ]
   },
   "Hampton by hilton": {
-    "last_price": 3923,
+    "last_price": 3920,
     "min_seen": 1763,
     "history": [
       {
@@ -52,6 +52,10 @@
       {
         "timestamp": "2026-12-06T15:38:27.325404",
         "price": 3923
+      },
+      {
+        "timestamp": "2026-12-07T00:12:45.432717",
+        "price": 3920
       }
     ]
   }
